@@ -26,6 +26,9 @@
 
 	// Handle backdrop keyboard activation (Enter or Space)
 	function handleBackdropKeydown(e: KeyboardEvent) {
+		// Only handle if the backdrop itself is the target (not child elements like inputs)
+		if (e.target !== e.currentTarget) return;
+
 		if (e.key === 'Enter' || e.key === ' ') {
 			// Ensure keyboard activation only when focused on the backdrop
 			// and not when modifier keys are present
